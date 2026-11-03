@@ -47,7 +47,9 @@ for f in "$DIR"/*.md; do
   if [[ -n $src ]]; then
     case $src in
       http://*|https://*)
-        check_url "$src" || { status=FAIL; why="url not reachable: $src"; } ;;
+        # compound sources ("url1 and url2 (fetched ...)"): check the first URL
+        url=$(printf '%s' "$src" | awk '{print $1}')
+        check_url "$url" || { status=FAIL; why="url not reachable: $url"; } ;;
       /*|./*)
         [[ -e $src ]] || { status=FAIL; why="path missing: $src"; } ;;
       session:*)
